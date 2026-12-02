@@ -16,18 +16,22 @@
 class Solution {
   public boolean hasPathSum(TreeNode root, int targetSum) {
 
-      if(root==null){
-        return false;
-      }
+    if (root == null) {
+      return false;
+    }
 
-      if(root.left==null && root.right==null){
-        // hasPathSum(2,2)
-        return targetSum==root.val;
-      }
+    if (root.left == null && root.right == null) {
+      // hasPathSum(2,2)
+      return targetSum == root.val;
+    }
+    int remainingSum = targetSum - root.val;
 
-    return  hasPathSum(root.left,targetSum-root.val) || hasPathSum(root.right,targetSum-root.val);
+    boolean foundLeft = hasPathSum(root.left, remainingSum);
+    boolean foundRight = hasPathSum(root.right, remainingSum);
 
-/*
+    return foundLeft || foundRight;
+
+    /*
           5
          / \
         4   8
@@ -35,33 +39,32 @@ class Solution {
       11
      /  \
     7   2
-
-
-hasPathSum(5, 22)
+    
+    
+    hasPathSum(5, 22)
     |
     v
-hasPathSum(4, 17)
+    hasPathSum(4, 17)
     |
     v
-hasPathSum(11, 13)
+    hasPathSum(11, 13)
     |
     v
-hasPathSum(2, 2)
+    hasPathSum(2, 2)
     |
     v
-return true
-
-// 
+    return true
+    
+    // 
          11
         /  \
        7    2
        ↓    ↓
      false  true
       
+    
+    
+    */
 
-
-*/
-      
-        
-    }
+  }
 }
