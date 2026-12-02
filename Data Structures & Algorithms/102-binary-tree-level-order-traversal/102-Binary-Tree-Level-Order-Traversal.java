@@ -24,16 +24,16 @@ class Solution {
       return result;
     }
 
-    // Create a queue to perform BFS
+    // Create a queue to perform BFS-<waiting list 
     Queue<TreeNode> queue = new LinkedList<>();
 
-    // Add the root node to start BFS
+    // Add the root node to start BFS< add 3 
     queue.offer(root);
 
     // Continue until all nodes are processed
     while (!queue.isEmpty()) {
 
-      // Get the number of nodes in the current level
+      // Get the number of nodes in the current level there is only node 3 that size  is 1
       int levelSize = queue.size();
 
       // Store values of nodes at the current level
