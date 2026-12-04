@@ -15,27 +15,32 @@
  */
 class Solution {
 
-  int maxSum=Integer.MIN_VALUE;
+  int maxSum = Integer.MIN_VALUE;
 
-    public int maxPathSum(TreeNode root) {
+  public int maxPathSum(TreeNode root) {
 
-      maxPath(root);
+    maxPath(root);
 
-      return maxSum;
-        
+    return maxSum;
+
+  }
+
+  private int maxPath(TreeNode root) {
+
+    if (root == null) {
+      return 0;
     }
 
-    private int maxPath(TreeNode root){
+    int leftNode = Math.max(0,maxPath(root.left));
+    int rightNode = Math.max(0,maxPath(root.right));
 
-      if(root==null){
-        return 0;
-      }
 
-      int left=Math.max(0,maxPath(root.left));
-      int right=Math.max(0,maxPath(root.right));
-      
-      maxSum = Math.max(maxSum, left + right + root.val);
+    maxSum = Math.max(leftNode+rightNode+root.val,maxSum);
 
-      return root.val+Math.max(left,right);
+    if(leftNode>rightNode){
+      return leftNode+root.val;
+    }else{
+      return rightNode+root.val;
     }
+  }
 }
