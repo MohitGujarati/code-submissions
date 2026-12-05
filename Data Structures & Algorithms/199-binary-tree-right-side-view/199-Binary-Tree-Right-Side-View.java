@@ -33,13 +33,12 @@ class Solution {
       for (int i = 0; i < levelSize; i++) {
 
         TreeNode curr = queue.poll();
-
+//only add if its the last node that will be seen from right side 
         if (i == levelSize-1) {
           result.add(curr.val);
         }
 
-     
-
+  
         if (curr.left != null) {
           queue.offer(curr.left);
         }
