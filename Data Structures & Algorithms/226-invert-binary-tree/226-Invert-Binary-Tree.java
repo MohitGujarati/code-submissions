@@ -16,19 +16,18 @@
 class Solution {
     public TreeNode invertTree(TreeNode root) {
 
+//Base condition
       if(root == null ){
         return null;
       }
+ 
+//go to next root 
+     TreeNode left = invertTree(root.left);
+     TreeNode right =  invertTree(root.right);
 
-      //swap the nodes 
-
-      TreeNode temp=root.left;
-      root.left=root.right;
-      root.right=temp;
-
-//go to next root
-      invertTree(root.left);
-      invertTree(root.right);
+//swap
+     root.left=right;
+     root.right=left;
 
 
       return root;
