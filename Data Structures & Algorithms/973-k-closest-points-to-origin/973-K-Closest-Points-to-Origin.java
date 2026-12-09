@@ -14,13 +14,15 @@ class Solution {
 
       maxHeap.offer(points[i]);
 
+//remove larger values
       if(maxHeap.size()>k){
         maxHeap.poll();
       }
     }
-// Array of k coordinate pairs$0
+// Array of k coordinate pairs
     int[][] ans=new int[k][2];
 
+//add those items into ans arr
     for(int i=0;i<k;i++){
       ans[i]=maxHeap.poll();
     }
