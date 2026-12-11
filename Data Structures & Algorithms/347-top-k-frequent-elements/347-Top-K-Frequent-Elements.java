@@ -29,3 +29,14 @@ class Solution {
 
   }
 }
+/*
+Create a HashMap and count frequencies.
+
+Create a min-heap that compares frequencies.
+
+Iterate through map.keySet() and insert each key into the heap.
+
+If minHeap.size() > k, perform poll().
+
+Transfer the remaining k elements into ans and return it.
+*/
