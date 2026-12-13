@@ -1,5 +1,5 @@
 class KthLargest {
-  PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+  PriorityQueue<Integer> minHeap=new PriorityQueue<>((a,b)->Integer.compare(a,b));
   int k;
 
   public KthLargest(int k, int[] nums) {
@@ -14,11 +14,16 @@ class KthLargest {
   }
 
   public int add(int val) {
+
     minHeap.offer(val);
+  
     if (minHeap.size() >  k) {
       minHeap.poll();
+     
     }
+
     return minHeap.peek();
+ 
   }
 
 }
