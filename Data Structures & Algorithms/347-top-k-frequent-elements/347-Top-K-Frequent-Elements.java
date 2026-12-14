@@ -7,25 +7,23 @@ class Solution {
 
     for (int i = 0; i < nums.length; i++) {
       map.put(nums[i], map.getOrDefault(nums[i], 0) + 1);
-
-    
     }
-    
-      for (int key :map.keySet()) {
-        minHeap.offer(key);
 
-        if(minHeap.size()>k){
-          minHeap.poll();
-        }
+    for (int key : map.keySet()) {
+      minHeap.offer(key);
+
+      if (minHeap.size() > k) {
+        minHeap.poll();
       }
+    }
 
-      int[] ans =new int[k];
+    int[] ans = new int[k];
 
-      for(int i=0;i<k;i++){
-        ans[i]=minHeap.poll();
-      }
+    for (int i = 0; i < k; i++) {
+      ans[i] = minHeap.poll();
+    }
 
-      return ans;
+    return ans;
 
   }
 }
