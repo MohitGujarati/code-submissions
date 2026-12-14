@@ -1,12 +1,13 @@
 class Solution {
   public String[] findRelativeRanks(int[] score) {
 
-    PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
+    PriorityQueue<Integer> maxHeap = new PriorityQueue<>((a, b) -> Integer.compare(b, a));
+
     HashMap<Integer, Integer> map = new HashMap<>();
     String[] ans = new String[score.length];
 
-    for (int i=0; i< score.length; i++) {
-    maxHeap.offer(score[i]);
+    for (int i = 0; i < score.length; i++) {
+      maxHeap.offer(score[i]);
       map.put(score[i], i);
     }
 
