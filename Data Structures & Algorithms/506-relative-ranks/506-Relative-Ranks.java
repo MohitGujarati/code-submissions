@@ -12,7 +12,7 @@ class Solution {
     }
 
     int rank = 1;
-
+//Max heap keeps larger values in the bottom so poll will give us smaller values first 
     while (!maxHeap.isEmpty()) {
       int key = maxHeap.poll();
       int index = map.get(key);
