@@ -15,8 +15,11 @@ class Solution {
     if (r < 0 || c < 0 ||r >= image.length || c >= image[0].length ||  image[r][c] != oldColor) {
       return;
     }
+
+    //change the color to new color 
     image[r][c] = color; 
     
+    //call all the colors 
         dfs(image, r - 1, c, oldColor, color);
         dfs(image, r + 1, c, oldColor, color);
         dfs(image, r, c - 1, oldColor, color);
