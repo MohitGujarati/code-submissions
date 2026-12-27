@@ -15,11 +15,13 @@ class Solution {
         return;
       }
 
-      current.add(nums[index]);
-      backtrack(index+1,nums,current,result);
+//Include 
+      current.add(nums[index]);//Put my number on the plate
+      backtrack(index+1,nums,current,result);//Hand the plate to next 
+//Exclude
+      current.remove(current.size()-1);//taking my number off the plate 
 
-      current.remove(current.size()-1);
-      backtrack(index+1,nums,current,result);
+      backtrack(index+1,nums,current,result);//Hand the plate to the next frnd (with out my number)
 
     }
 }
