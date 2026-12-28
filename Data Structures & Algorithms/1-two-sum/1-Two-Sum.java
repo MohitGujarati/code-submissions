@@ -7,13 +7,13 @@ class Solution {
          //itrating
         for(int i=0;i<nums.length;i++){
 
-            //calculating the the remaining by subtracting 
+            //calculating the the remaining by subtracting
             int complement=target-nums[i];
-       
-            //check if the complement is already in map
+
+              //check if the complement is already in map
         if(map.containsKey(complement)){
              //if found redturn indices
-            return new int[]{ map.get(complement),i}; 
+            return new int[]{ map.get(complement),i};
         }
         else{
                 //if not found add
@@ -26,4 +26,3 @@ class Solution {
     }
 
 }
-
