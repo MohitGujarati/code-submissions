@@ -12,8 +12,9 @@ class Solution {
 
     for (int row = 0; row < grid.length; row++) {
 
-      result.add(new ArrayList<>());
+
       for (int col = 0; col < grid[row].length; col++) {
+      result.add(new ArrayList<>());
 
         result.get(row).add(0);
 
