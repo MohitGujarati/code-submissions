@@ -16,7 +16,7 @@ class Solution {
             return new int[]{ map.get(complement),i};
         }
         else{
-                //if not found add
+                 //if not found add
                 map.put(nums[i],i);
 
             }
