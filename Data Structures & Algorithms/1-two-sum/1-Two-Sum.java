@@ -12,7 +12,7 @@ class Solution {
 
               //check if the complement is already in map
         if(map.containsKey(complement)){
-             //if found redturn indices
+             //if found return indices
             return new int[]{ map.get(complement),i};
         }
         else{
