@@ -17,19 +17,19 @@ class Solution {
         result.add(new ArrayList<>(current));
          return;
       }
-    
+
 
       if(index== candidates.length || sum>target){
         return;
       }
-    
 
-    //Include 
+
+    //Include
     current.add(candidates[index]);
     sum+=candidates[index];
     backTrack(index,candidates,current,result,sum,target);
 
-    //Exclude
+    // Exclude
     current.remove(current.size()-1);
     sum-=candidates[index];
     backTrack(index+1,candidates,current,result,sum,target);
